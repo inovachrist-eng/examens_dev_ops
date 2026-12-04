@@ -1,0 +1,57 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6fa;
+    margin: 0;
+}
+
+main {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+}
+
+h1 {
+    color: #1f4e79;
+    text-align: center;
+}
+
+.formulaire {
+    display: flex;
+    gap: 8px;
+}
+
+#nouvelle-tache {
+    flex: 1;
+    padding: 8px;
+}
+
+#btn-ajouter {
+    padding: 8px 16px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+#liste-taches {
+    list-style: none;
+    padding: 0;
+}
+
+.tache {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.terminee {
+    text-decoration: line-through;
+    color: #888;
+}
+
+#compteur {
+    color: #555;
+    font-size: 14px;
+}
