@@ -1,0 +1,8 @@
+services:
+  web:
+    build:
+      context: ../src
+      dockerfile: ../docker/Dockerfile
+    container_name: taches-web
+    ports:
+      - "8080:80"
