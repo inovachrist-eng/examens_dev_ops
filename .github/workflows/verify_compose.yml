@@ -1,0 +1,17 @@
+name: CI Liste de taches
+
+on:
+  workflow_run:
+    workflows: ["ci"]
+    types:
+      - completed
+
+jobs:
+  docker_compose:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Test Docker Compose
+        run: docker compose -f docker/compose.yaml config -q
