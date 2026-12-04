@@ -19,11 +19,11 @@ jobs:
       - name: Execution des tests
         run: php tests/verifier.php
 
-  test:
+  docker_compose:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v6
 
       - name: Test Docker Compose
-        run: docker compose -f docker/docker-compose.yaml config -q
+        run: docker compose -f docker/compose.yaml config -q
