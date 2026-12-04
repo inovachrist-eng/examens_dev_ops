@@ -1,0 +1,14 @@
+name: CI Liste de taches
+on: [push, pull_request]
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: Verification de syntaxe
+        run: php -l tests/verifier.php
+      - name: Execution des tests
+        run: php tests/verifier.php
