@@ -1,14 +1,16 @@
-name: CI Liste de taches
+name: CI Verify Compose
 
 on:
   workflow_run:
-    workflows: ["ci"]
+    workflows: ["CI Liste de taches"]
     types:
       - completed
 
 jobs:
   docker_compose:
     runs-on: ubuntu-latest
+    
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
 
     steps:
       - uses: actions/checkout@v6
