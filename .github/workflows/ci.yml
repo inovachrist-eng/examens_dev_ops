@@ -1,9 +1,11 @@
+
 name: CI Liste de taches
 
 on: [push, pull_request]
 
 jobs:
   verifier:
+    name: Vérification PHP
     runs-on: ubuntu-latest
 
     steps:
@@ -18,3 +20,14 @@ jobs:
 
       - name: Execution des tests
         run: php tests/verifier.php
+
+  docker_compose:
+    name: CI Verify Compose
+    runs-on: ubuntu-latest
+    needs: verifier
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Test Docker Compose
+        run: docker compose -f docker/compose.yaml config -q
