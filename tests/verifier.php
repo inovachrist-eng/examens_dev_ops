@@ -2,7 +2,7 @@
 
 $html = file_get_contents(__DIR__ . '/../src/index.html');
 $css  = file_get_contents(__DIR__ . '/../src/style.css');
-$js   = file_get_contents(__DIR__ . '/../src/scriptss.js');
+$js   = file_get_contents(__DIR__ . '/../src/script.js');
 
 if ($html === false || $css === false || $js === false) {
     exit(1);
